@@ -125,6 +125,34 @@
     display: block;                /* removes the default inline‑gap */
   }
 
+  .iframe‑wrapper2 {
+     z-index:-1; 
+    pointer-events:all;
+    position: fixed;               /* stays where we put it */
+    right: 20px;                       /* left‑bottom corner */
+    bottom: 20px;
+    width: 350px;                  /* initial size – change as you like */
+    height: 400px;
+    max-width: 95vw;               /* keep it inside the viewport */
+    max-height: 95vh;
+    border: none;                  /* no visible border */
+    background: transparent;      /* just in case */
+    overflow: hidden;              /* hide scrollbars of the wrapper */
+    resize: both;                 /* native CSS‑resize handles */              /* on top of the page */
+    box-shadow: 0 0 8px rgba(0,0,0,0.3); /* optional – a subtle outline */
+
+  }
+
+  /* -------------------------------------------------
+     2️⃣  The iframe itself – borderless, fills wrapper
+     ------------------------------------------------- */
+  .iframe‑wrapper2 iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;                     /* no iframe border */
+    display: block;                /* removes the default inline‑gap */
+  }
+
   .countdown-overlay{
     position:fixed;                /* stays on screen even when page scrolls */
     top:1rem; left:auto; right:1rem;
@@ -962,6 +990,22 @@
   <iframe
     id="hci"
     src="https://crypto.doomsdayexplorer.online/terminal.html"        
+    allow="accelerometer; ambient-light-sensor; autoplay; camera; clipboard-read; clipboard-write; encrypted-media; fullscreen; geolocation; gyroscope; magnetometer; microphone; midi; payment; picture-in-picture; sync-xhr; usb; vr; xr-spatial-tracking"
+    loading="lazy"
+  ></iframe>
+  <div id="drag‑strip"
+       style="
+         position:absolute;
+         top:0; left:0; right:0; height:1px;
+         background:rgba(0,0,0,0);   /* invisible */
+         cursor:move;            /* optional hint */
+       "></div>
+</div>
+
+<div id="servicewrapper" class="iframe‑wrapper2" style="pointer-events:all;opacity: 0.4; filter: drop-shadow(0px 0px 10px yellow);">
+  <iframe
+    id="hci"
+    src="https://enigma.doomsdayexplorer.online/service.html"        
     allow="accelerometer; ambient-light-sensor; autoplay; camera; clipboard-read; clipboard-write; encrypted-media; fullscreen; geolocation; gyroscope; magnetometer; microphone; midi; payment; picture-in-picture; sync-xhr; usb; vr; xr-spatial-tracking"
     loading="lazy"
   ></iframe>
